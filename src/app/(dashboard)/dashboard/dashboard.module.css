@@ -1,0 +1,287 @@
+.header {
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Stats Grid */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.statCard {
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.statCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent-primary);
+}
+
+.statCardBlue::before { background: var(--accent-primary); }
+.statCardCyan::before { background: var(--accent-secondary); }
+.statCardAmber::before { background: var(--warning); }
+.statCardRose::before { background: var(--error); }
+.statCardEmerald::before { background: var(--success); }
+
+.statIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-surface-hover);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.statCardBlue .statIcon { color: var(--accent-primary); }
+.statCardCyan .statIcon { color: var(--accent-secondary); }
+.statCardAmber .statIcon { color: var(--warning); }
+.statCardRose .statIcon { color: var(--error); }
+.statCardEmerald .statIcon { color: var(--success); }
+
+.statInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.statValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.statLabel {
+  font-size: 0.825rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+/* Dashboard Content Grid */
+.contentGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 1100px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  height: 100%;
+}
+
+.panelTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panelLink {
+  font-size: 0.825rem;
+  color: var(--accent-primary);
+  font-weight: 500;
+}
+
+.panelLink:hover {
+  color: var(--accent-primary-hover);
+  text-decoration: underline;
+}
+
+/* Chart Styles */
+.chartWrapper {
+  height: 220px;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 1rem 0.5rem 0.5rem 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-top: 0.5rem;
+}
+
+.chartColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.chartBarContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+}
+
+.chartBar {
+  width: 70%;
+  max-width: 28px;
+  background: linear-gradient(to top, var(--accent-primary), var(--accent-secondary));
+  border-radius: 4px 4px 0 0;
+  min-height: 2px;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.chartBar:hover {
+  filter: brightness(1.2);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+}
+
+.chartBarTooltip {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text-primary);
+  color: var(--bg-surface);
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.chartBar:hover .chartBarTooltip {
+  opacity: 1;
+}
+
+.chartBarLabel {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Lists */
+.popularList, .recentList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.rowItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.rowItem:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-color);
+}
+
+.bookMeta {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.bookImagePlaceholder {
+  width: 38px;
+  height: 50px;
+  border-radius: 4px;
+  background: var(--bg-surface-hover);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.bookThumb {
+  width: 38px;
+  height: 50px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.bookDetails {
+  display: flex;
+  flex-direction: column;
+}
+
+.bookTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bookAuthor {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.badgeCategory {
+  font-size: 0.7rem;
+  background: var(--accent-primary-light);
+  color: var(--accent-primary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+  align-self: flex-start;
+  margin-top: 0.25rem;
+}
+
+.rowStat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.rowStatValue {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rowStatLabel {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
